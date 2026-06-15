@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Dam &amp; Reservoir Browser — interactive flood model</title>
+
+<!-- Leaflet (vendored locally so the app is self-contained / works offline after load) -->
+<link rel="stylesheet" href="js/vendor/leaflet.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="app">
+  <div id="map"></div>
+
+  <aside id="panel">
+    <h1>Dam &amp; Reservoir</h1>
+    <p class="sub">Drag the two dam handles to set position, length &amp; orientation.
+       Adjust the height slider. Everything is computed in your browser.</p>
+
+    <div id="synthwarn" class="warn hidden">
+      ⚠ <b>Synthetic DEM.</b> These are demo elevations, not real LiDAR. Re-run
+      <code>build/build_dem.py --real</code> to bake the true USGS 3DEP surface.
+    </div>
+
+    <div class="control">
+      <label for="height">Dam height: <output id="heightOut">10.0 ft</output></label>
+      <input id="height" type="range" min="1" max="20" step="0.5" value="10" />
+    </div>
+
+    <div class="readout">
+      <div><span>Dam length</span><b id="lenOut">—</b></div>
+      <div><span>Crest elevation</span><b id="crestOut">—</b></div>
+    </div>
+
+    <h2>Reservoir</h2>
+    <div class="stats">
+      <div><span>Storage</span><b id="storOut">—</b><i>acre-ft</i></div>
+      <div><span>Flooded area</span><b id="areaOut">—</b><i>acres</i></div>
+      <div><span>Max depth</span><b id="maxdOut">—</b><i>ft</i></div>
+      <div><span>Mean depth</span><b id="meandOut">—</b><i>ft</i></div>
+    </div>
+
+    <div id="warnings"></div>
+
+    <h2>Export <small>(all client-side)</small></h2>
+    <div class="exports">
+      <button id="exGeojson" disabled>GeoJSON</button>
+      <button id="exKmz" disabled>KMZ</button>
+      <button id="exTiff" disabled>Depth GeoTIFF</button>
+      <button id="exShp" disabled>Shapefile</button>
+    </div>
+    <p class="hint" id="exHint">Release a drag (or move the slider) to finalize the
+       1&nbsp;m shoreline, then export.</p>
+
+    <details class="caveats" open>
+      <summary>Assumptions &amp; caveats</summary>
+      <ul>
+        <li>Pool assumed <b>full to crest</b> (WSE = lowest point under the dam +
+            height). No freeboard.</li>
+        <li>LiDAR is bare-earth and <b>cannot see under existing water</b>, so the
+            current pond's depth is missing — storage over open water is
+            under-counted.</li>
+        <li>Ignores seepage, evaporation, sediment, and spillway/outlet works.</li>
+        <li>Nonsensical dam placements give nonsensical pools (expected). Watch for
+            edge / abutment warnings.</li>
+        <li><b>Not</b> a structural, hydrologic, or permitting analysis.</li>
+        <li id="demInfo">DEM: —</li>
+      </ul>
+    </details>
+
+    <p class="foot">Map imagery © Esri. Basemap tiles load from Esri's CDN; all
+       elevation compute runs locally with no other network calls.</p>
+  </aside>
+</div>
+
+<div id="loading"><div class="spinner"></div><span>Loading DEM…</span></div>
+
+<!-- Libraries, vendored locally (no runtime CDN dependency). Only the basemap
+     raster tiles are fetched from Esri's CDN at runtime. -->
+<script src="js/vendor/leaflet.js"></script>
+<script src="js/vendor/proj4.js"></script>
+<script src="js/vendor/jszip.min.js"></script>
+<script src="js/vendor/shpwrite.js"></script>
+
+<script src="js/engine.js"></script>
+<script src="js/exporters.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

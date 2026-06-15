@@ -1,0 +1,30 @@
+{
+  "width": 382,
+  "height": 519,
+  "xmin": 562544.7860549671,
+  "ymax": 3491418.52178479,
+  "cellsize_m": 3.0,
+  "crs": "EPSG:32614",
+  "utm_zone": 14,
+  "nodata": -32768,
+  "offset": 427,
+  "scale": 0.01,
+  "dtype": "int16",
+  "byte_order": "little",
+  "elev_min_m": 427.77516506925383,
+  "elev_max_m": 456.17504565957853,
+  "bounds_wgs84": [
+    [
+      31.541952615106656,
+      -98.34109827262388
+    ],
+    [
+      31.556062414370995,
+      -98.32892548069486
+    ]
+  ],
+  "vertical_accuracy_m": 0.0,
+  "synthetic": true,
+  "source": "SYNTHETIC creek-valley terrain (build_dem.py --synthetic); NOT real LiDAR. (decimated 3 m)",
+  "bin": "dem_lo.bin"
+}
